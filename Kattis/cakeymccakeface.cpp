@@ -22,7 +22,7 @@ int main() {
         cin >> value;
 
     unordered_map<int, int> count;
-    int res, resCount = 0;
+    int res = 0, resCount = 0;
     for (int aValue : a) {
         for (int bValue : b) {
             if (aValue <= bValue) {
