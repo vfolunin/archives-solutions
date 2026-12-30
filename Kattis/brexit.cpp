@@ -34,18 +34,22 @@ int main() {
     vector<int> curDegree = startDegree;
     vector<int> left(vertexCount);
     queue<int> q;
+    left[startVertex] = 1;
     q.push(startVertex);
 
     while (!q.empty()) {
         int v = q.front();
         q.pop();
 
-        left[v] = 1;
-
         for (int to : graph[v]) {
+            if (left[to])
+                continue;
+
             curDegree[to]--;
-            if (!left[to] && curDegree[to] * 2 <= startDegree[to])
+            if (curDegree[to] * 2 <= startDegree[to]) {
+                left[to] = 1;
                 q.push(to);
+            }
         }
     }
 
