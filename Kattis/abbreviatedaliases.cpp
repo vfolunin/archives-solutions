@@ -6,50 +6,31 @@
 #include <string>
 using namespace std;
 
-struct Trie {
-    struct Node {
-        map<char, Node> next;
-        int size = 0;
-    } root;
-
-    void insert(const string &s) {
-        Node *n = &root;
-        for (char c : s) {
-            n->size++;
-            n = &n->next[c];
-        }
-        n->size++;
-    }
-
-    int getCompressedSize(Node *n) {
-        if (n->size <= 1)
-            return 0;
-
-        int res = n->size;
-        for (auto &[_, to] : n->next)
-            res += getCompressedSize(&to);
-        return res;
-    }
-
-    int getCompressedSize() {
-        return getCompressedSize(&root);
-    }
-};
+int lcp(string &a, string &b) {
+    int res = 0;
+    while (res < a.size() && res < b.size() && a[res] == b[res])
+        res++;
+    return res;
+}
 
 int main() {
     freopen("input.txt", "r", stdin);
     freopen("output.txt", "w", stdout);
 
-    int h, w;
-    cin >> h >> w;
+    int size, width;
+    cin >> size >> width;
 
-    Trie trie;
-    for (int i = 0; i < h; i++) {
-        string s;
+    vector<string> a(size);
+    for (string &s : a)
         cin >> s;
 
-        trie.insert(s);
-    }
+    sort(a.begin(), a.end());
+    a.emplace(a.begin());
+    a.emplace_back();
 
-    cout << trie.getCompressedSize();
+    int res = 0;
+    for (int i = 1; i + 1 < a.size(); i++)
+        res += max(lcp(a[i - 1], a[i]), lcp(a[i], a[i + 1])) + 1;
+
+    cout << res;
 }

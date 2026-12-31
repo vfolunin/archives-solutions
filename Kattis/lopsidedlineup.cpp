@@ -22,7 +22,7 @@ int main() {
     vector<int> order(a.size());
     iota(order.begin(), order.end(), 0);
     sort(order.begin(), order.end(), [&](int lhs, int rhs) {
-        return accumulate(a[lhs].begin(), a[lhs].end(), 0) < accumulate(a[rhs].begin(), a[rhs].end(), 0);
+        return accumulate(a[lhs].begin(), a[lhs].end(), 0LL) < accumulate(a[rhs].begin(), a[rhs].end(), 0LL);
     });
 
     long long res = 0;
