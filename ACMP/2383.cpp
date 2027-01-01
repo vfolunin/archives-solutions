@@ -23,7 +23,7 @@ int main() {
     for (int l = 0, m = 0, r = 0; m < a.size(); m++) {
         while (a[l] + limit < a[m])
             l++;
-        while (r < a.size() && a[r] < a[m] + limit)
+        while (r < a.size() && a[r] <= a[m] + limit)
             r++;
         res += (r - l - 1) * (a.size() - (r - l));
     }
